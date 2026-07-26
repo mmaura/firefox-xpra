@@ -16,8 +16,6 @@ RUN apt-get update && apt-get install -y \
 
 COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
-
-RUN useradd -m firefox
 USER firefox
 
 EXPOSE 10000
