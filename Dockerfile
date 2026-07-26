@@ -2,7 +2,7 @@ FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt update && apt install -y \
+RUN apt-get update && apt-get install -y \
     firefox-esr \
     xpra \
     openbox \
@@ -11,11 +11,11 @@ RUN apt update && apt install -y \
     pulseaudio \
     mesa-utils \
     vainfo \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m firefox
 
-COPY entrypoint.sh /entrypoint.sh
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
-RUN chmod +x /entrypoint.sh
 
 RUN useradd -m firefox
 USER firefox
