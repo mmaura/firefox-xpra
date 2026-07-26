@@ -2,6 +2,7 @@ FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
@@ -14,7 +15,7 @@ RUN apt-get update && \
            https://raw.githubusercontent.com/Xpra-org/xpra/master/packaging/repos/trixie/xpra-lts.sources \
            -o /etc/apt/sources.list.d/xpra-lts.sources \
     && apt-get update \
-    && apt-get install -y \
+    && apt-get install -y --no-install-recommends \
     firefox-esr \
     xpra \
     openbox \
