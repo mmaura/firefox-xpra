@@ -1,0 +1,33 @@
+[
+  {
+    "label": "Docker: Buildx Firefox Xpra",
+    "command": "docker",
+    "args": [
+      "buildx",
+      "build",
+      "--load",
+      "-t",
+      "firefox-xpra:local",
+      "."
+    ],
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Docker: Run Firefox Xpra local",
+    "command": "docker",
+    "args": [
+      "run",
+      "--rm",
+      "-p",
+      "10000:10000",
+      "--name",
+      "firefox-xpra-test",
+      "firefox-xpra:local"
+    ],
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
