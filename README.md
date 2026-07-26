@@ -16,3 +16,12 @@ Fonctionnalités :
 - profil Firefox persistant via volume
 - compatible Kubernetes
 - support possible GPU via `/dev/dri`
+
+
+```doker-compose.yaml
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    add:
+      - SYS_ADMIN
+```
